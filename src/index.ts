@@ -29,22 +29,12 @@ const exit = (reason?: string): void => {
 };
 
 /**
- * Validates the provided password.
- *
- * @param password The password.
- *
- * @returns A string with the reason for failure if the password is invalid.
+ * Registers a new account into the provided accounts array.
+ * 
+ * @param accounts The accounts array.
  */
-const isValidPassword = (password: string): Possible<string> =>
-  password.length < 8
-    ? "Password too short (must be at least 8 characters long)."
-    : undefined;
-
-/** A set of functions bound to their specific inputs. */
-const OPTION_LOGICS = {
-  /** Registration Functions */
-  register: async () => {
-    const username = await ask("What username would you like to set?");
+const register = async (accounts: Account[]): Promise<void> => {
+  const username = await ask("What username would you like to set?");
 
     /* Ensure the username is at least 1 character in length. */
     if (username.length < 1) {
@@ -53,7 +43,7 @@ const OPTION_LOGICS = {
     }
 
     /* Ensure the username is unique. */
-    if (REGISTERED_ACCOUNTS.find((account) => account.username === username)) {
+    if (accounts.find((account) => account.username === username)) {
       exit("An account with that username already exists.");
       return;
     }
@@ -70,7 +60,7 @@ const OPTION_LOGICS = {
     }
 
     /* Push the new account to the registered accounts array. */
-    REGISTERED_ACCOUNTS.push({
+    accounts.push({
       username,
       password,
     });
@@ -79,13 +69,18 @@ const OPTION_LOGICS = {
       `Successfully created a new account under the name of '${username}'.`,
     );
     void main();
-  },
-  /** Login Function */
-  login: async () => {
-    const username = await ask("Username:");
+};
+
+/**
+ * Logs into an existing accounts based on the provided accounts array.
+ * 
+ * @param accounts The accounts array.
+ */
+const login = async (accounts: Account[]): Promise<void> => {
+  const username = await ask("Username:");
 
     /* Ensure the username exists. */
-    if (!REGISTERED_ACCOUNTS.some((account) => account.username === username)) {
+    if (!accounts.some((account) => account.username === username)) {
       exit("No account with the provided username exists.");
       return;
     }
@@ -94,7 +89,7 @@ const OPTION_LOGICS = {
 
     /* Ensure the full account structure exists in the array. */
     if (
-      !REGISTERED_ACCOUNTS.find(
+      !accounts.find(
         (account) =>
           account.username === username && account.password === password,
       )
@@ -106,6 +101,29 @@ const OPTION_LOGICS = {
     exit(
       `Successfully authenticated into account under the name of '${username}'.`,
     );
+};
+
+/**
+ * Validates the provided password.
+ *
+ * @param password The password.
+ *
+ * @returns A string with the reason for failure if the password is invalid.
+ */
+const isValidPassword = (password: string): Possible<string> =>
+  password.length < 8
+    ? "Password too short (must be at least 8 characters long)."
+    : undefined;
+
+/** A set of functions bound to their specific inputs. */
+const OPTION_LOGICS = {
+  /** Registration Function */
+  register: async () => {
+    await register(REGISTERED_ACCOUNTS);
+  },
+  /** Login Function */
+  login: async () => {
+    await login(REGISTERED_ACCOUNTS);
   },
   /** Quit Function */
   quit: exit,
