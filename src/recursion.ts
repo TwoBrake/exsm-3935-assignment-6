@@ -5,14 +5,14 @@
  * @param end The number to stop at.
  */
 const countFromTo = (start: number, end: number, interval: number = 1): void => {
-  for (let currentNumber = start; currentNumber <= end; currentNumber += interval) {
-    console.log(currentNumber);
-  }
+  if (start > end) return;
+  console.log(start);
+  countFromTo(start + interval, end, interval);
 };
 
 /** Invokes the program. */
 const main = (): void => {
-  countFromTo(1, 10, 2);
+  countFromTo(1, 10);
 };
 
 void main();
