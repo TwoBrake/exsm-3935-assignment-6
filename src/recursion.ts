@@ -3,6 +3,7 @@
  *
  * @param start The number to start at.
  * @param end The number to stop at.
+ * @param interval An optional interval to count by, default 1.
  */
 const countFromTo = (start: number, end: number, interval: number = 1): void => {
   if (start > end) return;
