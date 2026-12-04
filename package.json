@@ -1,0 +1,19 @@
+{
+  "name": "exsm-3935-assignment-6",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "recursion": "bun run src/recursion.ts",
+    "start:npm": "tsx src/index.ts",
+    "recursion:npm": "tsx src/recursion.ts"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "tsx": "^4.23.15"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  }
+}
